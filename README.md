@@ -127,6 +127,14 @@ After a successful run, look here:
 - `data/processed/petroleum_table9_key_metrics_latest.csv`
 - `data/processed/natural_gas_storage_latest.csv`
 
+## GitHub Pages automation
+
+The public site can also be refreshed automatically by GitHub Actions using:
+
+- `.github/workflows/refresh-pages.yml`
+
+That workflow is scheduled every 6 hours and can also be triggered manually from the GitHub Actions tab.
+
 ## Notes on schedule
 
 As of March 30, 2026:
