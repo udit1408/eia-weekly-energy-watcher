@@ -743,6 +743,16 @@ def write_html_report(
       margin-top: 0;
       margin-bottom: 16px;
     }}
+    .note {{
+      font-size: 0.92rem;
+      color: var(--muted);
+    }}
+    footer {{
+      margin-top: 28px;
+      padding: 16px 4px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }}
   </style>
 </head>
 <body>
@@ -750,16 +760,17 @@ def write_html_report(
     <section class="hero">
       <h1>EIA Weekly Energy Watcher</h1>
       <p>
-        This report watches the official U.S. Energy Information Administration weekly petroleum and natural gas pages,
-        downloads the latest public files, cleans the newest tabular data, and rebuilds this summary automatically.
+        This page gives a quick, readable summary of the latest official U.S. Energy Information Administration weekly
+        petroleum and natural gas releases. It highlights when the data was published, what changed this week, and the
+        latest cleaned tables behind the charts.
       </p>
       <section class="hero-meta">
         <div class="hero-pill">
-          <div class="label">Last fetch at</div>
+          <div class="label">Report refreshed at (IST)</div>
           <div class="value">{format_ist_timestamp(ran_at)}</div>
         </div>
         <div class="hero-pill">
-          <div class="label">Data retrieved at</div>
+          <div class="label">Latest source data downloaded at (IST)</div>
           <div class="value">{format_ist_timestamp(data_retrieved_at)}</div>
         </div>
       </section>
@@ -767,82 +778,88 @@ def write_html_report(
 
     <section class="grid">
       <article class="card">
-        <h3>Weekly Petroleum Status Report</h3>
-        <div class="label">Week Ending</div>
+        <h3>Petroleum weekly release</h3>
+        <div class="label">Data week ending</div>
         <div class="value">{format_report_date(petroleum_info.week_ending)}</div>
-        <div class="label" style="margin-top: 12px;">Release Date</div>
+        <div class="label" style="margin-top: 12px;">Published by EIA</div>
         <div class="value">{format_report_date(petroleum_info.release_date)}</div>
-        <div class="label" style="margin-top: 12px;">Next Release</div>
+        <div class="label" style="margin-top: 12px;">Next expected release</div>
         <div class="value">{format_report_date(petroleum_info.next_release_date)}</div>
       </article>
       <article class="card">
-        <h3>Weekly Natural Gas Storage Report</h3>
-        <div class="label">Week Ending</div>
+        <h3>Natural gas weekly release</h3>
+        <div class="label">Data week ending</div>
         <div class="value">{format_report_date(natural_gas_info.week_ending)}</div>
-        <div class="label" style="margin-top: 12px;">Release Date</div>
+        <div class="label" style="margin-top: 12px;">Published by EIA</div>
         <div class="value">{format_report_date(natural_gas_info.release_date)}</div>
-        <div class="label" style="margin-top: 12px;">Next Release</div>
+        <div class="label" style="margin-top: 12px;">Next expected release</div>
         <div class="value">{format_report_date(natural_gas_info.next_release_date)}</div>
       </article>
       <article class="card">
-        <h3>How the automation works</h3>
+        <h3>What happens behind the scenes</h3>
         <p>
-          The watcher checks the latest release banner on the official EIA pages, compares the release date with
-          <code>state/latest_state.json</code>, and only downloads fresh files when a new weekly release appears.
+          A small watcher script checks the official EIA release pages, downloads new files only when a fresh weekly
+          release appears, and then rebuilds this summary automatically.
         </p>
       </article>
     </section>
 
     <section class="panel">
-      <h2>Petroleum stocks snapshot</h2>
+      <h2>Petroleum stocks: this week, last week, and last year</h2>
       <p class="caption">
-        This chart shows three comparisons at once for selected petroleum stock categories: the latest week, the previous
-        week, and the same reporting week one year ago.
+        This chart helps you quickly compare the latest petroleum stock levels with last week and with the same
+        reporting week one year ago.
       </p>
       <img src="assets/{CHART_STOCKS_PATH.name}" alt="Petroleum weekly stocks chart">
     </section>
 
     <section class="panel">
-      <h2>Natural gas storage snapshot</h2>
+      <h2>Natural gas storage: this week, last week, and last year</h2>
       <p class="caption">
-        This chart shows the current storage level for each major region beside the previous week and the same week one
-        year ago, so the weekly and annual context are visible together.
+        This chart shows how current natural gas storage compares with last week and with the same week one year ago
+        across the major reporting regions.
       </p>
       <img src="assets/{CHART_GAS_PATH.name}" alt="Natural gas storage chart">
     </section>
 
     <section class="panel">
-      <h2>Cleaned petroleum table</h2>
+      <h2>Petroleum stocks table</h2>
       <p class="caption">
-        Parsed from <code>table1.csv</code>. Each row is one petroleum product group, and every stock or change value
-        is measured in <strong>million barrels</strong>.
+        This table summarizes major petroleum product groups from the latest weekly petroleum release. Each stock or
+        change value is measured in <strong>million barrels</strong>.
       </p>
+      <p class="note">Tip: on a smaller screen, you may need to scroll horizontally to see all columns.</p>
       <div class="table-wrap">
         {html_table(petroleum_display_df)}
       </div>
     </section>
 
     <section class="panel">
-      <h2>Selected petroleum operational metrics</h2>
+      <h2>Selected petroleum operating indicators</h2>
       <p class="caption">
-        Parsed from <code>table9.csv</code>. These are a few high-signal operating indicators from the broader petroleum
-        report, so the table includes a dedicated <strong>Unit</strong> column instead of assuming every row uses the same scale.
+        These are a few high-signal operating indicators from the broader petroleum report. The
+        <strong>Unit</strong> column stays visible because not every metric uses the same scale.
       </p>
+      <p class="note">This section mixes production, refinery input, and refinery utilization metrics, so the unit column matters.</p>
       <div class="table-wrap">
         {html_table(metrics_display_df)}
       </div>
     </section>
 
     <section class="panel">
-      <h2>Cleaned natural gas table</h2>
+      <h2>Natural gas storage table</h2>
       <p class="caption">
-        Parsed from <code>wngsr.csv</code>. Each row is one natural gas reporting region, and all storage values are
-        shown in <strong>billion cubic feet</strong>.
+        This table summarizes the latest natural gas storage release by reporting region. All storage values are shown
+        in <strong>billion cubic feet</strong>.
       </p>
+      <p class="note">You can read down the table region by region, or scan across to compare the current week with last week and last year.</p>
       <div class="table-wrap">
         {html_table(gas_display_df)}
       </div>
     </section>
+    <footer>
+      Source: official weekly releases published by the U.S. Energy Information Administration (EIA).
+    </footer>
   </main>
 </body>
 </html>
