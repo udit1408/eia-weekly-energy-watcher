@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EIA Weekly Energy Watcher</title>
+  <style>
+    :root {
+      --ink: #17324d;
+      --blue: #1f77b4;
+      --green: #2ca02c;
+      --orange: #ff7f0e;
+      --surface: #ffffff;
+      --muted: #5c6b7a;
+      --line: #d7e0e7;
+      --bg: linear-gradient(180deg, #eef5fb 0%, #f8fbfd 100%);
+    }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1, h2 {
+      margin-bottom: 0.35em;
+    }
+    p {
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 28px;
+      box-shadow: 0 16px 40px rgba(19, 50, 77, 0.08);
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .hero-pill {
+      background: #f4f8fc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 28px rgba(19, 50, 77, 0.05);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5em;
+    }
+    .label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.2em;
+    }
+    .panel {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(19, 50, 77, 0.06);
+    }
+    .panel img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .panel h2 {
+      margin-top: 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .dataframe {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.88rem;
+    }
+    .dataframe th, .dataframe td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      white-space: nowrap;
+      vertical-align: top;
+    }
+    .dataframe thead th {
+      background: #f3f7fb;
+    }
+    .dataframe th:first-child,
+    .dataframe td:first-child {
+      white-space: normal;
+      min-width: 170px;
+    }
+    code {
+      background: #eef3f8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .caption {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>EIA Weekly Energy Watcher</h1>
+      <p>
+        This report watches the official U.S. Energy Information Administration weekly petroleum and natural gas pages,
+        downloads the latest public files, cleans the newest tabular data, and rebuilds this summary automatically.
+      </p>
+      <section class="hero-meta">
+        <div class="hero-pill">
+          <div class="label">Last fetch at</div>
+          <div class="value">2026-03-30 23:13:46 IST</div>
+        </div>
+        <div class="hero-pill">
+          <div class="label">Data retrieved at</div>
+          <div class="value">2026-03-30 22:34:22 IST</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Weekly Petroleum Status Report</h3>
+        <div class="label">Week Ending</div>
+        <div class="value">March 20, 2026</div>
+        <div class="label" style="margin-top: 12px;">Release Date</div>
+        <div class="value">March 25, 2026</div>
+        <div class="label" style="margin-top: 12px;">Next Release</div>
+        <div class="value">April 01, 2026</div>
+      </article>
+      <article class="card">
+        <h3>Weekly Natural Gas Storage Report</h3>
+        <div class="label">Week Ending</div>
+        <div class="value">March 20, 2026</div>
+        <div class="label" style="margin-top: 12px;">Release Date</div>
+        <div class="value">March 26, 2026</div>
+        <div class="label" style="margin-top: 12px;">Next Release</div>
+        <div class="value">April 02, 2026</div>
+      </article>
+      <article class="card">
+        <h3>How the automation works</h3>
+        <p>
+          The watcher checks the latest release banner on the official EIA pages, compares the release date with
+          <code>state/latest_state.json</code>, and only downloads fresh files when a new weekly release appears.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Petroleum stocks snapshot</h2>
+      <p class="caption">
+        This chart shows three comparisons at once for selected petroleum stock categories: the latest week, the previous
+        week, and the same reporting week one year ago.
+      </p>
+      <img src="assets/petroleum_current_previous_yearago.png" alt="Petroleum weekly stocks chart">
+    </section>
+
+    <section class="panel">
+      <h2>Natural gas storage snapshot</h2>
+      <p class="caption">
+        This chart shows the current storage level for each major region beside the previous week and the same week one
+        year ago, so the weekly and annual context are visible together.
+      </p>
+      <img src="assets/natural_gas_current_previous_yearago.png" alt="Natural gas storage chart">
+    </section>
+
+    <section class="panel">
+      <h2>Cleaned petroleum table</h2>
+      <p class="caption">
+        Parsed from <code>table1.csv</code>. Each row is one petroleum product group, and every stock or change value
+        is measured in <strong>million barrels</strong>.
+      </p>
+      <div class="table-wrap">
+        <table class="dataframe dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product</th>
+      <th>Current stock (million barrels)</th>
+      <th>Previous week (million barrels)</th>
+      <th>Weekly change (million barrels)</th>
+      <th>Weekly change (%)</th>
+      <th>Year-ago level (million barrels)</th>
+      <th>Change vs year ago (million barrels)</th>
+      <th>Change vs year ago (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Commercial (Excluding SPR)</td>
+      <td>456.185</td>
+      <td>449.259</td>
+      <td>6.926</td>
+      <td>1.5</td>
+      <td>433.627</td>
+      <td>22.558</td>
+      <td>5.2</td>
+    </tr>
+    <tr>
+      <td>Total Motor Gasoline</td>
+      <td>241.447</td>
+      <td>244.040</td>
+      <td>-2.593</td>
+      <td>-1.1</td>
+      <td>239.128</td>
+      <td>2.319</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <td>Kerosene-Type Jet Fuel</td>
+      <td>44.294</td>
+      <td>43.623</td>
+      <td>0.671</td>
+      <td>1.5</td>
+      <td>44.313</td>
+      <td>-0.019</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>Distillate Fuel Oil</td>
+      <td>119.936</td>
+      <td>116.904</td>
+      <td>3.032</td>
+      <td>2.6</td>
+      <td>114.362</td>
+      <td>5.574</td>
+      <td>4.9</td>
+    </tr>
+    <tr>
+      <td>Propane/Propylene</td>
+      <td>72.963</td>
+      <td>72.485</td>
+      <td>0.477</td>
+      <td>0.7</td>
+      <td>43.159</td>
+      <td>29.804</td>
+      <td>69.1</td>
+    </tr>
+  </tbody>
+</table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Selected petroleum operational metrics</h2>
+      <p class="caption">
+        Parsed from <code>table9.csv</code>. These are a few high-signal operating indicators from the broader petroleum
+        report, so the table includes a dedicated <strong>Unit</strong> column instead of assuming every row uses the same scale.
+      </p>
+      <div class="table-wrap">
+        <table class="dataframe dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Unit</th>
+      <th>Current week</th>
+      <th>Previous week</th>
+      <th>Same week one year ago</th>
+      <th>Current 4-week average</th>
+      <th>4-week average one year ago</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>U.S. crude oil production</td>
+      <td>thousand barrels per day</td>
+      <td>13657.0</td>
+      <td>13668.0</td>
+      <td>13574.0</td>
+      <td>13675.0</td>
+      <td>13558.0</td>
+    </tr>
+    <tr>
+      <td>Refinery crude oil inputs</td>
+      <td>thousand barrels per day</td>
+      <td>16598.0</td>
+      <td>16232.0</td>
+      <td>15750.0</td>
+      <td>16210.0</td>
+      <td>15627.0</td>
+    </tr>
+    <tr>
+      <td>Refinery utilization rate</td>
+      <td>percent of operable capacity</td>
+      <td>92.9</td>
+      <td>91.4</td>
+      <td>87.0</td>
+      <td>91.1</td>
+      <td>86.6</td>
+    </tr>
+  </tbody>
+</table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Cleaned natural gas table</h2>
+      <p class="caption">
+        Parsed from <code>wngsr.csv</code>. Each row is one natural gas reporting region, and all storage values are
+        shown in <strong>billion cubic feet</strong>.
+      </p>
+      <div class="table-wrap">
+        <table class="dataframe dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Region</th>
+      <th>Current storage (billion cubic feet)</th>
+      <th>Previous week (billion cubic feet)</th>
+      <th>Weekly net change (billion cubic feet)</th>
+      <th>Same week one year ago (billion cubic feet)</th>
+      <th>Five-year average (billion cubic feet)</th>
+      <th>Change vs year ago (%)</th>
+      <th>Change vs five-year average (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>East</td>
+      <td>271.0</td>
+      <td>302.0</td>
+      <td>-31.0</td>
+      <td>298.0</td>
+      <td>323.0</td>
+      <td>-9.1</td>
+      <td>-16.1</td>
+    </tr>
+    <tr>
+      <td>Midwest</td>
+      <td>351.0</td>
+      <td>374.0</td>
+      <td>-23.0</td>
+      <td>367.0</td>
+      <td>415.0</td>
+      <td>-4.4</td>
+      <td>-15.4</td>
+    </tr>
+    <tr>
+      <td>Mountain</td>
+      <td>204.0</td>
+      <td>201.0</td>
+      <td>3.0</td>
+      <td>163.0</td>
+      <td>122.0</td>
+      <td>25.2</td>
+      <td>67.2</td>
+    </tr>
+    <tr>
+      <td>Pacific</td>
+      <td>257.0</td>
+      <td>258.0</td>
+      <td>-1.0</td>
+      <td>192.0</td>
+      <td>167.0</td>
+      <td>33.9</td>
+      <td>53.9</td>
+    </tr>
+    <tr>
+      <td>South Central</td>
+      <td>745.0</td>
+      <td>747.0</td>
+      <td>-2.0</td>
+      <td>720.0</td>
+      <td>787.0</td>
+      <td>3.5</td>
+      <td>-5.3</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td>1829.0</td>
+      <td>1883.0</td>
+      <td>-54.0</td>
+      <td>1739.0</td>
+      <td>1815.0</td>
+      <td>5.2</td>
+      <td>0.8</td>
+    </tr>
+  </tbody>
+</table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

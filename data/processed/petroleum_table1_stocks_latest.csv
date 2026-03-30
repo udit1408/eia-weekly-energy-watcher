@@ -1,0 +1,20 @@
+product,current_million_barrels,previous_week_million_barrels,difference_million_barrels,percent_change,year_ago_million_barrels,difference_vs_year_ago_million_barrels,percent_change_vs_year_ago
+Crude Oil,871.627,864.701,6.926,0.8,829.776,41.851,5.0
+Commercial (Excluding SPR),456.185,449.259,6.926,1.5,433.627,22.558,5.2
+Strategic Petroleum Reserve (SPR),415.442,415.442,0.0,0.0,396.149,19.293,4.9
+Total Motor Gasoline,241.447,244.04,-2.593,-1.1,239.128,2.319,1.0
+Reformulated,0.021,0.03,-0.009,-30.0,0.026,-0.005,-19.2
+Conventional,12.747,12.904,-0.157,-1.2,14.674,-1.926,-13.1
+Blending Components,228.679,231.106,-2.427,-1.1,224.428,4.251,1.9
+Fuel Ethanol,27.17,26.407,0.764,2.9,27.35,-0.18,-0.7
+Kerosene-Type Jet Fuel,44.294,43.623,0.671,1.5,44.313,-0.019,0.0
+Distillate Fuel Oil,119.936,116.904,3.032,2.6,114.362,5.574,4.9
+15 ppm sulfur and Under,108.152,105.084,3.068,2.9,106.085,2.067,1.9
+> 15 ppm to 500 ppm sulfur,4.223,4.017,0.206,5.1,2.685,1.538,57.3
+> 500 ppm sulfur,7.561,7.802,-0.241,-3.1,5.593,1.968,35.2
+Residual Fuel Oil,25.285,25.075,0.21,0.8,24.429,0.856,3.5
+Propane/Propylene,72.963,72.485,0.477,0.7,43.159,29.804,69.1
+Other Oils,288.424,289.577,-1.153,-0.4,277.736,10.688,3.8
+Unfinished Oils,81.592,82.289,-0.697,-0.8,87.563,-5.971,-6.8
+Total Stocks (Including SPR),1691.147,1682.813,8.334,0.5,1600.254,90.893,5.7
+Total Stocks (Excluding SPR),1275.705,1267.371,8.334,0.7,1204.105,71.6,5.9

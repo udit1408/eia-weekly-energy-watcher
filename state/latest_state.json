@@ -1,0 +1,12 @@
+{
+  "petroleum": {
+    "release_date": "2026-03-25",
+    "week_ending": "2026-03-20",
+    "next_release_date": "2026-04-01"
+  },
+  "natural_gas": {
+    "release_date": "2026-03-26",
+    "week_ending": "2026-03-20",
+    "next_release_date": "2026-04-02"
+  }
+}

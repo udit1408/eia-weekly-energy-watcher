@@ -1,0 +1,16 @@
+{
+  "dataset": "petroleum",
+  "week_ending": "2026-03-20",
+  "release_date": "2026-03-25",
+  "next_release_date": "2026-04-01",
+  "page_url": "https://www.eia.gov/petroleum/supply/weekly/",
+  "artifacts": {
+    "weekly_page_html": "https://www.eia.gov/petroleum/supply/weekly/",
+    "full_report_pdf": "https://www.eia.gov/petroleum/supply/weekly/pdf/wpsrall.pdf",
+    "highlights_pdf": "https://ir.eia.gov/wpsr/wpsrsummary.pdf",
+    "overview_pdf": "https://ir.eia.gov/wpsr/overview.pdf",
+    "table1_csv": "https://ir.eia.gov/wpsr/table1.csv",
+    "table9_csv": "https://ir.eia.gov/wpsr/table9.csv",
+    "table14_csv": "https://ir.eia.gov/wpsr/table14.csv"
+  }
+}

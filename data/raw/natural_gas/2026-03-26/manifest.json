@@ -1,0 +1,15 @@
+{
+  "dataset": "natural_gas",
+  "week_ending": "2026-03-20",
+  "release_date": "2026-03-26",
+  "next_release_date": "2026-04-02",
+  "page_url": "https://ir.eia.gov/ngs/ngs.html",
+  "artifacts": {
+    "weekly_page_html": "https://ir.eia.gov/ngs/ngs.html",
+    "summary_text": "https://ir.eia.gov/ngs/wngsr.txt",
+    "storage_csv": "https://ir.eia.gov/ngs/wngsr.csv",
+    "storage_json": "https://ir.eia.gov/ngs/wngsr.json",
+    "history_xls": "https://ir.eia.gov/ngs/ngshistory.xls",
+    "stats_xls": "https://ir.eia.gov/ngs/ngsstats.xls"
+  }
+}

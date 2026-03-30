@@ -1,0 +1,9 @@
+﻿EIA Natural Gas Storage Data
+Total (03/20/26): 1,829 Bcf 
+Total (03/13/26): 1,883 Bcf 
+Net change: -54 Bcf 
+Implied flow: -54 Bcf 
+Year ago stocks: 1,739 Bcf
+% change from year ago: 5.2 % 
+5-year avg stocks: 1,815 Bcf
+% change from 5-year avg: 0.8 % 
