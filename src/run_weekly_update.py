@@ -500,12 +500,24 @@ def format_report_date(value: date | None) -> str:
 
 def html_table(df: pd.DataFrame, rows: int = 10) -> str:
     preview = df.head(rows).copy()
+    for column in preview.columns:
+        if pd.api.types.is_numeric_dtype(preview[column]):
+            preview[column] = preview[column].map(format_number_for_html)
     return preview.to_html(index=False, classes="dataframe", border=0)
 
 
 def format_ist_timestamp(value: datetime) -> str:
     ist_time = value.astimezone(ZoneInfo("Asia/Kolkata"))
     return ist_time.strftime("%Y-%m-%d %H:%M:%S IST")
+
+
+def format_number_for_html(value: Any) -> str:
+    if value is None or pd.isna(value):
+        return ""
+    numeric = float(value)
+    if abs(numeric - round(numeric)) < 1e-9:
+        return f"{numeric:,.0f}"
+    return f"{numeric:,.1f}"
 
 
 def manifest_download_time(path: Path) -> datetime:
